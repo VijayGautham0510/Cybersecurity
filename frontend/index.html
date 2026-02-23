@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autonomous Behavior IDS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="background-grid" aria-hidden="true"></div>
+    <main class="layout">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Autonomous "Self-Learning" Behavior Engine</p>
+          <h1>Online-Learning Behavioral IDS</h1>
+          <p id="statusLine" class="status-line">Connecting to live telemetry stream...</p>
+        </div>
+        <div class="hero-actions">
+          <button class="ghost" id="refreshBtn">Refresh Snapshot</button>
+          <button class="danger" id="resetBtn">Reset Memory</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="System health">
+        <article class="kpi-card">
+          <h2>Collector Mode</h2>
+          <p id="collectorMode" class="kpi-value">-</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Model Backend</h2>
+          <p id="modelBackend" class="kpi-value">-</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Total Samples</h2>
+          <p id="totalSamples" class="kpi-value">-</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Drift State</h2>
+          <p id="driftState" class="kpi-value">-</p>
+        </article>
+      </section>
+
+      <section class="panel controls-panel">
+        <h2>Scenario Runner</h2>
+        <p>
+          Validate the engine with realistic conditions: low-and-slow exfiltration, benign organizational shifts,
+          and concentrated malicious bursts.
+        </p>
+        <div class="scenario-actions">
+          <button data-scenario="low_slow">Run Low-and-Slow Exfil</button>
+          <button data-scenario="benign_shift">Run Benign Shift</button>
+          <button data-scenario="intrusion">Run Malicious Burst</button>
+        </div>
+      </section>
+
+      <section class="split-grid">
+        <article class="panel">
+          <h2>Top Risk Entities</h2>
+          <div id="topEntities" class="entity-list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Anomaly Trend (Recent)</h2>
+          <svg id="trendChart" viewBox="0 0 500 180" aria-label="Anomaly trend chart"></svg>
+          <dl class="meta-list">
+            <div>
+              <dt>Alerts Total</dt>
+              <dd id="alertsTotal">-</dd>
+            </div>
+            <div>
+              <dt>Low-and-Slow Entities</dt>
+              <dd id="lowSlowEntities">-</dd>
+            </div>
+            <div>
+              <dt>Drift Events</dt>
+              <dd id="driftEventsTotal">-</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="split-grid">
+        <article class="panel">
+          <h2>Recent Alerts</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Severity</th>
+                  <th>Type</th>
+                  <th>Entity</th>
+                  <th>Score</th>
+                  <th>Title</th>
+                </tr>
+              </thead>
+              <tbody id="alertsBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Drift Intelligence</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Class</th>
+                  <th>Impacted</th>
+                  <th>Ratio</th>
+                  <th>Avg Score</th>
+                </tr>
+              </thead>
+              <tbody id="driftBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel ingest-panel">
+        <h2>Manual Sample Injection</h2>
+        <p>Send custom telemetry events to the online model using JSON.</p>
+        <textarea id="injectInput" spellcheck="false"></textarea>
+        <div class="inject-actions">
+          <button id="injectBtn">Inject Samples</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>

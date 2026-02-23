@@ -1,0 +1,5 @@
+fastapi>=0.115,<1.0
+uvicorn>=0.35,<1.0
+pydantic>=2.11,<3.0
+psutil>=6.1,<7.0
+river>=0.22,<0.24
